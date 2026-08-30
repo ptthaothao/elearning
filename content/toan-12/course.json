@@ -1,0 +1,11 @@
+{
+  "learningProgramCode": "toan-12",
+  "code": "toan-12",
+  "name": "Toán 12",
+  "displayLabel": "Toán lớp 12",
+  "sortOrder": 1,
+  "status": "draft",
+  "modules": [
+    { "code": "mu-logarit", "name": "Mũ và Logarit", "sortOrder": 1 }
+  ]
+}
