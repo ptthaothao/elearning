@@ -61,7 +61,14 @@ export async function proxy(request: NextRequest) {
     request.nextUrl.pathname.startsWith(path),
   );
 
-  if (!user && !isPublicPath) {
+  // S2-005/019/028 fix — route handler dưới /api/* (trừ /api/auth, đã loại ở
+  // matcher) tự trả 401 JSON khi !user, nhưng trước đây proxy chặn ở đây
+  // trước, redirect 307 sang /login (HTML) cho cả request gọi API — sai
+  // contract với client không phải browser (mobile app, script gọi API).
+  // Bỏ qua redirect cho /api/*, để lọt xuống route handler tự xử lý.
+  const isApiPath = request.nextUrl.pathname.startsWith("/api/");
+
+  if (!user && !isPublicPath && !isApiPath) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     return NextResponse.redirect(redirectUrl);

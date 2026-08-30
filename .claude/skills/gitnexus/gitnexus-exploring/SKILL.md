@@ -16,13 +16,6 @@ description: "Use when the user asks how code works, wants to understand archite
 ## Workflow
 
 ```
-0. Extract technical terms from the user's request (function/class/variable names,
-   error messages, file names) — regardless of what language the user asked in.
-   query() uses keyword/FTS matching (vectorSearch is currently unavailable in this
-   repo), so search_query must contain the actual English/code identifiers, not a
-   translated natural-language sentence.
-   e.g. user asks (VN) "tại sao hàm validatePayment lại lỗi 500"
-        → search_query: "validatePayment 500 error"
 1. READ gitnexus://repos                          → Discover indexed repos
 2. READ gitnexus://repo/{name}/context             → Codebase overview, check staleness
 3. query({search_query: "<what you want to understand>"})  → Find related execution flows
@@ -35,7 +28,6 @@ description: "Use when the user asks how code works, wants to understand archite
 ## Checklist
 
 ```
-- [ ] If the user's request isn't in English, extract the technical terms (identifiers, error text) before calling query
 - [ ] READ gitnexus://repo/{name}/context
 - [ ] query for the concept you want to understand
 - [ ] Review returned processes (execution flows)

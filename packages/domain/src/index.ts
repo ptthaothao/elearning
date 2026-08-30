@@ -1,2 +1,2 @@
-export * from "./supabase-client.js";
-export * from "./curriculum.js";
+export * from "./supabase-client";
+export * from "./curriculum";

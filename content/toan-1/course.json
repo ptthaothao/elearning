@@ -1,0 +1,11 @@
+{
+  "learningProgramCode": "toan-1",
+  "code": "toan-1",
+  "name": "Toán 1",
+  "displayLabel": "Toán lớp 1",
+  "sortOrder": 1,
+  "status": "published",
+  "modules": [
+    { "code": "so-va-phep-tinh", "name": "Số và phép tính trong phạm vi 10", "sortOrder": 1 }
+  ]
+}

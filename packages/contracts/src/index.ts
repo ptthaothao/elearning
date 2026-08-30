@@ -1,3 +1,3 @@
-export * from "./common.js";
-export * from "./learner.js";
-export * from "./curriculum.js";
+export * from "./common";
+export * from "./learner";
+export * from "./curriculum";

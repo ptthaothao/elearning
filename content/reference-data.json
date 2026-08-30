@@ -1,9 +1,13 @@
 {
   "_comment": "education_level/learning_program là lookup data không có trong đặc tả sẵn (không có task riêng nào seed 2 bảng này) — đây là placeholder tối thiểu để chạy được seed script end-to-end cho Toán 12. Sửa/mở rộng tự do vì đây chỉ là content, không phải schema.",
   "educationLevels": [
+    { "code": "lop-1", "label": "Lớp 1", "sortOrder": 1 },
+    { "code": "lop-6", "label": "Lớp 6", "sortOrder": 6 },
     { "code": "lop-12", "label": "Lớp 12", "sortOrder": 12 }
   ],
   "learningPrograms": [
+    { "educationLevelCode": "lop-1", "code": "toan-1", "name": "Toán 1" },
+    { "educationLevelCode": "lop-6", "code": "tieng-anh-6", "name": "Tiếng Anh 6" },
     { "educationLevelCode": "lop-12", "code": "toan-12", "name": "Toán 12" }
   ]
 }

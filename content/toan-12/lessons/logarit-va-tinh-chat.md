@@ -3,7 +3,7 @@ moduleCode: mu-logarit
 slug: logarit-va-tinh-chat
 title: Logarit và tính chất
 estimatedMinutes: 12
-status: draft
+status: published
 sortOrder: 1
 blocks:
   - blockType: theory

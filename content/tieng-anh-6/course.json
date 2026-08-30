@@ -1,0 +1,11 @@
+{
+  "learningProgramCode": "tieng-anh-6",
+  "code": "tieng-anh-6",
+  "name": "Tiếng Anh 6",
+  "displayLabel": "Tiếng Anh lớp 6",
+  "sortOrder": 1,
+  "status": "published",
+  "modules": [
+    { "code": "unit-1-family-friends", "name": "Unit 1: Family and Friends", "sortOrder": 1 }
+  ]
+}

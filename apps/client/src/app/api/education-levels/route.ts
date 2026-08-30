@@ -5,6 +5,14 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 // (chọn education_level lúc onboarding), tự thiết kế theo pattern chung.
 export async function GET() {
   const supabase = await createSupabaseServerClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return Response.json({ error: "UNAUTHENTICATED" }, { status: 401 });
+  }
+
   const { data, error } = await supabase
     .from("education_level")
     .select("id, code, label, sort_order")

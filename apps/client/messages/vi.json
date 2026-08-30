@@ -82,5 +82,35 @@
       "resendSent": "Đã gửi lại email xác nhận.",
       "expiredNotice": "Mã xác nhận trước đó đã hết hạn. Gửi lại email mới bên dưới."
     }
+  },
+  "home": {
+    "title": "Study Platform",
+    "continueLearning": "Tiếp tục học",
+    "noCourseYet": "Bạn chưa tham gia khóa học nào.",
+    "goToOnboarding": "Hoàn thành thiết lập ban đầu"
+  },
+  "course": {
+    "notFound": "Không tìm thấy khóa học.",
+    "minutesLabel": "{minutes} phút",
+    "emptyState": "Khóa học này chưa có bài học nào.",
+    "loadError": "Đã có lỗi xảy ra khi tải khóa học.",
+    "retry": "Thử lại",
+    "progress": {
+      "not_started": "Chưa bắt đầu",
+      "in_progress": "Đang học",
+      "completed": "Đã hoàn thành"
+    }
+  },
+  "lesson": {
+    "notFound": "Không tìm thấy bài học.",
+    "loadError": "Đã có lỗi xảy ra khi tải bài học.",
+    "backToHome": "Quay lại trang chủ",
+    "markComplete": "Đánh dấu hoàn thành",
+    "completedLabel": "Đã hoàn thành ✓",
+    "savingProgress": "Đang lưu...",
+    "markCompleteFailed": "Không lưu được, thử lại nhé.",
+    "blocks": {
+      "comingSoon": "Phần luyện tập sẽ có ở đây (sắp ra mắt)."
+    }
   }
 }

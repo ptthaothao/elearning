@@ -82,5 +82,35 @@
       "resendSent": "Confirmation email resent.",
       "expiredNotice": "The previous confirmation code has expired. Resend a new email below."
     }
+  },
+  "home": {
+    "title": "Study Platform",
+    "continueLearning": "Continue learning",
+    "noCourseYet": "You haven't joined a course yet.",
+    "goToOnboarding": "Finish initial setup"
+  },
+  "course": {
+    "notFound": "Course not found.",
+    "minutesLabel": "{minutes} min",
+    "emptyState": "This course doesn't have any lessons yet.",
+    "loadError": "Something went wrong while loading this course.",
+    "retry": "Try again",
+    "progress": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    }
+  },
+  "lesson": {
+    "notFound": "Lesson not found.",
+    "loadError": "Something went wrong while loading this lesson.",
+    "backToHome": "Back to home",
+    "markComplete": "Mark as complete",
+    "completedLabel": "Completed ✓",
+    "savingProgress": "Saving...",
+    "markCompleteFailed": "Couldn't save, please try again.",
+    "blocks": {
+      "comingSoon": "Practice will be available here (coming soon)."
+    }
   }
 }

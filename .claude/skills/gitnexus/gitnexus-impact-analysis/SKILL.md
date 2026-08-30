@@ -17,13 +17,6 @@ description: "Use when the user wants to know what will break if they change som
 ## Workflow
 
 ```
-0. Extract technical terms from the user's request (function/class/variable names,
-   error messages, file names) — regardless of what language the user asked in.
-   query() uses keyword/FTS matching (vectorSearch is currently unavailable in this
-   repo), so search_query must contain the actual English/code identifiers, not a
-   translated natural-language sentence.
-   e.g. user asks (VN) "tại sao hàm validatePayment lại lỗi 500"
-        → search_query: "validatePayment 500 error"
 1. impact({target: "X", direction: "upstream"})  → What depends on this
 2. READ gitnexus://repo/{name}/processes                   → Check affected execution flows
 3. detect_changes()                               → Map current git changes to affected flows
@@ -35,7 +28,6 @@ description: "Use when the user wants to know what will break if they change som
 ## Checklist
 
 ```
-- [ ] If the user's request isn't in English, extract the technical terms (identifiers, error text) before calling query
 - [ ] impact({target, direction: "upstream"}) to find dependents
 - [ ] Review d=1 items first (these WILL BREAK)
 - [ ] Check high-confidence (>0.8) dependencies
