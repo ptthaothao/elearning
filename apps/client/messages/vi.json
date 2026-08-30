@@ -1,0 +1,86 @@
+{
+  "auth": {
+    "errors": {
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "emailAlreadyExists": "Email này đã được đăng ký. Thử đăng nhập hoặc dùng email khác.",
+      "emailNotVerified": "Vui lòng xác nhận email trước khi đăng nhập. Kiểm tra hộp thư của bạn.",
+      "weakPassword": "Mật khẩu cần ít nhất 8 ký tự.",
+      "invalidEmail": "Email không đúng định dạng.",
+      "rateLimited": "Bạn đã thử quá nhiều lần. Vui lòng đợi vài phút rồi thử lại.",
+      "sessionExpired": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      "resetLinkExpired": "Mã đặt lại mật khẩu không đúng hoặc đã hết hạn. Vui lòng yêu cầu mã mới.",
+      "networkError": "Không thể kết nối. Kiểm tra mạng và thử lại.",
+      "unknown": "Có lỗi xảy ra. Vui lòng thử lại."
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Chào mừng trở lại! Đăng nhập để tiếp tục học tập.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Nhập mật khẩu",
+      "submitButton": "Đăng nhập",
+      "submittingButton": "Đang xử lý...",
+      "forgotPasswordLink": "Quên mật khẩu?",
+      "noAccountText": "Chưa có tài khoản?",
+      "signupLink": "Đăng ký",
+      "resendVerificationLink": "Gửi lại email xác nhận",
+      "resendVerificationSent": "Đã gửi lại email xác nhận.",
+      "resetSuccessBanner": "Đặt lại mật khẩu thành công. Đăng nhập lại để tiếp tục."
+    },
+    "signup": {
+      "title": "Đăng ký",
+      "description": "Tạo tài khoản miễn phí và bắt đầu hành trình học tập của bạn.",
+      "displayNameLabel": "Tên hiển thị",
+      "displayNamePlaceholder": "Nguyễn Văn A",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Mật khẩu",
+      "passwordPlaceholder": "Tối thiểu 8 ký tự",
+      "submitButton": "Đăng ký",
+      "submittingButton": "Đang xử lý...",
+      "haveAccountText": "Đã có tài khoản?",
+      "loginLink": "Đăng nhập"
+    },
+    "forgotPassword": {
+      "title": "Quên mật khẩu",
+      "description": "Nhập email đã đăng ký, chúng tôi sẽ gửi mã đặt lại mật khẩu.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "submitButton": "Gửi mã đặt lại mật khẩu",
+      "submittingButton": "Đang gửi...",
+      "checkEmailTitle": "Kiểm tra email của bạn",
+      "checkEmailMessage": "Chúng tôi đã gửi mã đặt lại mật khẩu tới {email}. Kiểm tra hộp thư (kể cả mục spam) và nhập mã bên dưới.",
+      "codeLabel": "Mã xác nhận",
+      "codePlaceholder": "123456",
+      "verifyButton": "Xác nhận mã",
+      "verifyingButton": "Đang xác nhận...",
+      "backToLogin": "← Quay lại đăng nhập"
+    },
+    "resetPassword": {
+      "title": "Đặt lại mật khẩu",
+      "passwordLabel": "Mật khẩu mới",
+      "passwordPlaceholder": "Tối thiểu 8 ký tự",
+      "confirmPasswordLabel": "Xác nhận mật khẩu mới",
+      "confirmPasswordPlaceholder": "Nhập lại mật khẩu mới",
+      "submitButton": "Đặt lại mật khẩu",
+      "submittingButton": "Đang xử lý...",
+      "passwordMismatch": "Mật khẩu xác nhận không khớp.",
+      "expiredTitle": "Mã đã hết hạn",
+      "requestNewLink": "Yêu cầu mã mới"
+    },
+    "verifyEmail": {
+      "title": "Xác nhận email",
+      "message": "Chúng tôi đã gửi mã xác nhận tới {email}. Nhập mã bên dưới để bắt đầu học.",
+      "messageGeneric": "Chúng tôi đã gửi mã xác nhận tới email của bạn. Nhập mã bên dưới để bắt đầu học.",
+      "codeLabel": "Mã xác nhận",
+      "codePlaceholder": "123456",
+      "verifyButton": "Xác nhận mã",
+      "verifyingButton": "Đang xác nhận...",
+      "resendButton": "Gửi lại email xác nhận",
+      "resendCooldown": "Gửi lại sau {seconds}s",
+      "resendSent": "Đã gửi lại email xác nhận.",
+      "expiredNotice": "Mã xác nhận trước đó đã hết hạn. Gửi lại email mới bên dưới."
+    }
+  }
+}

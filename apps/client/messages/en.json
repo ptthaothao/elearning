@@ -1,0 +1,86 @@
+{
+  "auth": {
+    "errors": {
+      "invalidCredentials": "Incorrect email or password.",
+      "emailAlreadyExists": "This email is already registered. Try logging in or use a different email.",
+      "emailNotVerified": "Please verify your email before logging in. Check your inbox.",
+      "weakPassword": "Password must be at least 8 characters.",
+      "invalidEmail": "Invalid email format.",
+      "rateLimited": "Too many attempts. Please wait a few minutes and try again.",
+      "sessionExpired": "Your session has expired. Please log in again.",
+      "resetLinkExpired": "The password reset code is invalid or has expired. Please request a new one.",
+      "networkError": "Unable to connect. Check your network and try again.",
+      "unknown": "Something went wrong. Please try again."
+    },
+    "login": {
+      "title": "Log in",
+      "description": "Welcome back! Log in to keep learning.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "Enter your password",
+      "submitButton": "Log in",
+      "submittingButton": "Signing in...",
+      "forgotPasswordLink": "Forgot your password?",
+      "noAccountText": "Don't have an account?",
+      "signupLink": "Sign up",
+      "resendVerificationLink": "Resend confirmation email",
+      "resendVerificationSent": "Confirmation email resent.",
+      "resetSuccessBanner": "Password reset successfully. Log in again to continue."
+    },
+    "signup": {
+      "title": "Sign up",
+      "description": "Create a free account and start your learning journey.",
+      "displayNameLabel": "Display name",
+      "displayNamePlaceholder": "Jane Doe",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password",
+      "passwordPlaceholder": "At least 8 characters",
+      "submitButton": "Sign up",
+      "submittingButton": "Creating account...",
+      "haveAccountText": "Already have an account?",
+      "loginLink": "Log in"
+    },
+    "forgotPassword": {
+      "title": "Forgot password",
+      "description": "Enter your registered email and we'll send you a password reset code.",
+      "emailLabel": "Email",
+      "emailPlaceholder": "you@example.com",
+      "submitButton": "Send reset code",
+      "submittingButton": "Sending...",
+      "checkEmailTitle": "Check your email",
+      "checkEmailMessage": "We've sent a password reset code to {email}. Check your inbox (including spam) and enter the code below.",
+      "codeLabel": "Verification code",
+      "codePlaceholder": "123456",
+      "verifyButton": "Verify code",
+      "verifyingButton": "Verifying...",
+      "backToLogin": "← Back to login"
+    },
+    "resetPassword": {
+      "title": "Reset password",
+      "passwordLabel": "New password",
+      "passwordPlaceholder": "At least 8 characters",
+      "confirmPasswordLabel": "Confirm new password",
+      "confirmPasswordPlaceholder": "Re-enter your new password",
+      "submitButton": "Reset password",
+      "submittingButton": "Processing...",
+      "passwordMismatch": "Passwords do not match.",
+      "expiredTitle": "Code expired",
+      "requestNewLink": "Request a new code"
+    },
+    "verifyEmail": {
+      "title": "Verify your email",
+      "message": "We've sent a confirmation code to {email}. Enter it below to start learning.",
+      "messageGeneric": "We've sent a confirmation code to your email. Enter it below to start learning.",
+      "codeLabel": "Confirmation code",
+      "codePlaceholder": "123456",
+      "verifyButton": "Verify code",
+      "verifyingButton": "Verifying...",
+      "resendButton": "Resend confirmation email",
+      "resendCooldown": "Resend in {seconds}s",
+      "resendSent": "Confirmation email resent.",
+      "expiredNotice": "The previous confirmation code has expired. Resend a new email below."
+    }
+  }
+}
