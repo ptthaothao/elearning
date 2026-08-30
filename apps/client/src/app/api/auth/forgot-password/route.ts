@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  createSupabaseServerClient,
+  clearPkceVerifierCookies,
+} from "@/lib/supabase/server";
 import { mapAuthError } from "@/lib/auth/error-mapper";
 
 const forgotPasswordSchema = z.object({
@@ -22,6 +25,7 @@ export async function POST(request: Request) {
   // supabase/templates/recovery.html) để tránh việc link bị trình quét bảo
   // mật của email client (Gmail...) tự động bấm trước, tiêu thụ mất token.
   const { error } = await supabase.auth.resetPasswordForEmail(email);
+  await clearPkceVerifierCookies();
 
   // Chống email enumeration: dù email có tồn tại hay không, Supabase luôn trả
   // thành công (không có mã lỗi "user not found" ở đây). Chỉ báo lỗi thật khi

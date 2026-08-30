@@ -1,5 +1,8 @@
 import { z } from "zod";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import {
+  createSupabaseServerClient,
+  clearPkceVerifierCookies,
+} from "@/lib/supabase/server";
 import { mapAuthError } from "@/lib/auth/error-mapper";
 
 const signupSchema = z.object({
@@ -32,6 +35,7 @@ export async function POST(request: Request) {
       data: { display_name: displayName },
     },
   });
+  await clearPkceVerifierCookies();
 
   if (error) {
     return Response.json(

@@ -38,3 +38,17 @@ export async function createSupabaseServerClient() {
     },
   );
 }
+
+// @supabase/ssr's createServerClient() luôn ép flowType: "pkce" (không có
+// cách override), nên signUp()/resetPasswordForEmail()/resend() luôn tạo
+// thêm 1 cookie *-code-verifier mới mỗi lần gọi, dù app chỉ dùng verifyOtp()
+// (nhập mã 6 số) chứ không bao giờ exchange PKCE code từ link. Gọi hàm này
+// ngay sau các lệnh đó để dọn cookie thừa trước khi trả response.
+export async function clearPkceVerifierCookies() {
+  const cookieStore = await cookies();
+  for (const cookie of cookieStore.getAll()) {
+    if (cookie.name.includes("-code-verifier")) {
+      cookieStore.delete(cookie.name);
+    }
+  }
+}
