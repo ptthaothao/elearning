@@ -4,8 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { mapAuthError, type AuthErrorKey } from "@/lib/auth/error-mapper";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import type { AuthErrorKey } from "@/lib/auth/error-mapper";
 import { DuoButton } from "@/components/auth/duo-button";
 import { DuoInput } from "@/components/auth/duo-input";
 
@@ -49,17 +48,18 @@ export function ForgotPasswordContent() {
     setCodeError(null);
     setIsVerifying(true);
 
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.verifyOtp({
-      email: sentTo!,
-      token: code,
-      type: "recovery",
+    const res = await fetch("/api/auth/verify-recovery-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: sentTo, token: code }),
     });
 
     setIsVerifying(false);
 
-    if (error) {
-      setCodeError(tErrors(mapAuthError(error)));
+    if (!res.ok) {
+      const body = await res.json();
+      const key: AuthErrorKey = body.messageKey ?? "unknown";
+      setCodeError(tErrors(key));
       return;
     }
 

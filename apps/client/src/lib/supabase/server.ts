@@ -3,6 +3,10 @@ import { cookies } from "next/headers";
 
 // Client dùng trong Server Component / Route Handler / Server Action —
 // đọc/ghi session qua cookie của request hiện tại (RLS áp dụng theo user).
+// httpOnly: true — access/refresh token không còn đọc được qua
+// document.cookie (chặn rủi ro XSS đánh cắp token). Vì vậy mọi thao tác auth
+// (kể cả verifyOtp) đều phải đi qua Route Handler dùng client này, không có
+// browser client nào đọc/ghi trực tiếp cookie session nữa.
 export async function createSupabaseServerClient() {
   const cookieStore = await cookies();
 
@@ -10,6 +14,11 @@ export async function createSupabaseServerClient() {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+      },
       cookies: {
         getAll() {
           return cookieStore.getAll();

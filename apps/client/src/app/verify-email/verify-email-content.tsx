@@ -3,8 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { mapAuthError, type AuthErrorKey } from "@/lib/auth/error-mapper";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import type { AuthErrorKey } from "@/lib/auth/error-mapper";
 import { Button } from "@/components/ui/button";
 import { DuoInput } from "@/components/auth/duo-input";
 
@@ -58,17 +57,18 @@ export function VerifyEmailContent() {
     setCodeError(null);
     setIsVerifying(true);
 
-    const supabase = createSupabaseBrowserClient();
-    const { error } = await supabase.auth.verifyOtp({
-      email,
-      token: code,
-      type: "signup",
+    const res = await fetch("/api/auth/verify-signup-otp", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, token: code }),
     });
 
     setIsVerifying(false);
 
-    if (error) {
-      setCodeError(tErrors(mapAuthError(error)));
+    if (!res.ok) {
+      const body = await res.json();
+      const key: AuthErrorKey = body.messageKey ?? "unknown";
+      setCodeError(tErrors(key));
       return;
     }
 
