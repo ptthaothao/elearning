@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { z } from "zod";
 import type { AuthErrorKey } from "@/lib/auth/error-mapper";
 import { Button } from "@/components/ui/button";
+import { DuoInput } from "@/components/auth/duo-input";
 
 const resetPasswordSchema = z
   .object({
@@ -60,36 +61,26 @@ export function ResetPasswordForm() {
       <h1 className="font-display text-2xl font-bold text-brand">
         {t("title")}
       </h1>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="password" className="font-sans text-sm">
-          {t("passwordLabel")}
-        </label>
-        <input
-          id="password"
-          type="password"
-          placeholder={t("passwordPlaceholder")}
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          minLength={8}
-          required
-          className="rounded-base border border-border bg-background px-3 py-2 font-sans text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-        />
-      </div>
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="confirmPassword" className="font-sans text-sm">
-          {t("confirmPasswordLabel")}
-        </label>
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder={t("confirmPasswordPlaceholder")}
-          value={confirmPassword}
-          onChange={(e) => setConfirmPassword(e.target.value)}
-          minLength={8}
-          required
-          className="rounded-base border border-border bg-background px-3 py-2 font-sans text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-        />
-      </div>
+      <DuoInput
+        id="password"
+        label={t("passwordLabel")}
+        type="password"
+        placeholder={t("passwordPlaceholder")}
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+        minLength={8}
+        required
+      />
+      <DuoInput
+        id="confirmPassword"
+        label={t("confirmPasswordLabel")}
+        type="password"
+        placeholder={t("confirmPasswordPlaceholder")}
+        value={confirmPassword}
+        onChange={(e) => setConfirmPassword(e.target.value)}
+        minLength={8}
+        required
+      />
       {error && (
         <p
           role="alert"
