@@ -15,8 +15,14 @@ import {
   upsertLearningProgram,
   upsertLesson,
   upsertModule,
+  upsertQuestion,
+  upsertSkill,
 } from "@study-platform/domain";
-import { lessonBlockTypeSchema } from "@study-platform/contracts";
+import {
+  lessonBlockTypeSchema,
+  questionDifficultySchema,
+  questionTypeSchema,
+} from "@study-platform/contracts";
 
 const CONTENT_DIR = join(process.cwd(), "content");
 
@@ -66,6 +72,57 @@ const lessonFrontmatterSchema = z.object({
     )
     .optional(),
 });
+
+// Sprint 3 — seed nhỏ cho skill/question, đủ để demo/verify practice mode +
+// mastery end-to-end (KHÔNG phải nội dung thật đầy đủ, xem Sprint 6 §7 #2).
+// File không bắt buộc phải tồn tại — course chưa có question bank thì bỏ qua.
+const questionsFileSchema = z.object({
+  skills: z.array(z.object({ code: z.string(), name: z.string() })),
+  questions: z.array(
+    z.object({
+      id: z.string().uuid().optional(),
+      source: z.string(),
+      questionType: questionTypeSchema,
+      difficulty: questionDifficultySchema,
+      status: z.enum(["draft", "published", "archived"]).optional(),
+      content: z.record(z.unknown()),
+      explanation: z.record(z.unknown()).nullable().optional(),
+      skills: z.array(z.object({ code: z.string(), weight: z.number() })),
+      options: z.array(
+        z.object({
+          content: z.record(z.unknown()),
+          isCorrect: z.boolean(),
+          sortOrder: z.number(),
+        }),
+      ),
+    }),
+  ),
+});
+
+async function seedQuestions(
+  client: ReturnType<typeof createServiceClient>,
+  courseCode: string,
+  courseDir: string,
+) {
+  let raw: string;
+  try {
+    raw = readFileSync(join(CONTENT_DIR, courseDir, "questions.json"), "utf-8");
+  } catch {
+    return; // course chưa có question bank — bỏ qua, không phải lỗi
+  }
+
+  const data = questionsFileSchema.parse(JSON.parse(raw));
+
+  for (const skill of data.skills) {
+    await upsertSkill(client, { courseCode, code: skill.code, name: skill.name });
+    console.log(`  ✓ skill ${skill.code}`);
+  }
+
+  for (const question of data.questions) {
+    await upsertQuestion(client, { courseCode, ...question });
+    console.log(`  ✓ question ${question.source}`);
+  }
+}
 
 async function seedReferenceData(client: ReturnType<typeof createServiceClient>) {
   const raw = JSON.parse(
@@ -137,6 +194,8 @@ async function seedCourse(
     });
     console.log(`  ✓ lesson ${lesson.slug} (${file})`);
   }
+
+  await seedQuestions(client, course.code, courseDir);
 }
 
 async function main() {

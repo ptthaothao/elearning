@@ -1,0 +1,71 @@
+{
+  "skills": [
+    { "code": "logarit-tinh-chat", "name": "Tính chất logarit" },
+    { "code": "ham-so-mu", "name": "Hàm số mũ" }
+  ],
+  "questions": [
+    {
+      "id": "a0000000-0000-4000-8000-000000000001",
+      "source": "toan-12/logarit-tinh-chat/mini-quiz-1",
+      "questionType": "single_choice",
+      "difficulty": "medium",
+      "status": "published",
+      "content": { "text": "log_2(8) bằng bao nhiêu?" },
+      "explanation": { "text": "log_2(8) = log_2(2^3) = 3." },
+      "skills": [{ "code": "logarit-tinh-chat", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "2" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "3" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "4" }, "isCorrect": false, "sortOrder": 3 },
+        { "content": { "text": "8" }, "isCorrect": false, "sortOrder": 4 }
+      ]
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000002",
+      "source": "toan-12/logarit-tinh-chat/practice-1",
+      "questionType": "single_choice",
+      "difficulty": "hard",
+      "status": "published",
+      "content": { "text": "log_a(xy) bằng biểu thức nào?" },
+      "explanation": { "text": "Theo tính chất logarit của một tích: log_a(xy) = log_a(x) + log_a(y)." },
+      "skills": [{ "code": "logarit-tinh-chat", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "log_a(x) + log_a(y)" }, "isCorrect": true, "sortOrder": 1 },
+        { "content": { "text": "log_a(x) - log_a(y)" }, "isCorrect": false, "sortOrder": 2 },
+        { "content": { "text": "log_a(x) * log_a(y)" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000003",
+      "source": "toan-12/ham-so-mu/mini-quiz-1",
+      "questionType": "single_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "Hàm số y = a^x (a > 1) là hàm số đồng biến hay nghịch biến trên R?" },
+      "explanation": { "text": "Với a > 1, hàm số mũ y = a^x luôn đồng biến trên toàn bộ R." },
+      "skills": [{ "code": "ham-so-mu", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "Đồng biến" }, "isCorrect": true, "sortOrder": 1 },
+        { "content": { "text": "Nghịch biến" }, "isCorrect": false, "sortOrder": 2 }
+      ]
+    },
+    {
+      "id": "a0000000-0000-4000-8000-000000000004",
+      "source": "toan-12/ham-so-mu/practice-1",
+      "questionType": "multi_choice",
+      "difficulty": "medium",
+      "status": "published",
+      "content": { "text": "Chọn TẤT CẢ các phát biểu đúng về hàm số y = a^x (0 < a < 1)." },
+      "explanation": { "text": "Với 0 < a < 1, hàm số nghịch biến trên R và luôn có giá trị dương (a^x > 0 với mọi x)." },
+      "skills": [
+        { "code": "ham-so-mu", "weight": 1.0 },
+        { "code": "logarit-tinh-chat", "weight": 0.3 }
+      ],
+      "options": [
+        { "content": { "text": "Hàm số nghịch biến trên R" }, "isCorrect": true, "sortOrder": 1 },
+        { "content": { "text": "Hàm số luôn dương với mọi x" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "Hàm số đồng biến trên R" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    }
+  ]
+}

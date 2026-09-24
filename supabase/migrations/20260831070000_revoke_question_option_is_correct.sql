@@ -1,0 +1,25 @@
+-- S3-002 — XÁC NHẬN SỐNG (docs/qa/test-cases/sprint-3-question-bank-mastery.md):
+-- learner dùng đúng anon key + JWT của chính mình (giống hệt browser client sẽ
+-- có) gọi thẳng PostgREST `GET /rest/v1/question_option?select=id,content,is_correct`
+-- (bypass hoàn toàn Next.js API route) → is_correct trả về NGUYÊN VĂN. RLS chỉ
+-- lọc được ROW (đã đúng: chỉ option của question published+program mình mới
+-- thấy), KHÔNG lọc được CỘT — is_correct vẫn nằm trong mọi row learner được
+-- phép đọc.
+--
+-- Fix: revoke quyền SELECT ở mức CỘT is_correct khỏi role authenticated (Postgres
+-- column-level privilege, độc lập với RLS). packages/domain/src/question.ts đã
+-- luôn select tường minh id/content (không bao giờ is_correct) qua client
+-- request-bound — không cần đổi code, chỉ đóng đường bypass trực tiếp qua
+-- PostgREST. apply_question_attempt() (SECURITY DEFINER) vẫn đọc được is_correct
+-- bình thường vì hàm chạy với quyền của OWNER hàm, không bị giới hạn bởi grant
+-- của role authenticated.
+--
+-- ⚠️ Lần đầu chỉ revoke đúng `select (is_correct)` KHÔNG đủ — bảng vẫn còn grant
+-- SELECT ở MỨC BẢNG (`authenticated=arwdDxtm...`, cấp lúc `create table` theo mặc
+-- định Supabase), và Postgres cho qua nếu CÓ table-level privilege dù cột đó bị
+-- revoke riêng (table-level "r" phủ toàn bộ cột, không bị column-level revoke đè
+-- lên). Xác nhận sống: sau lần revoke đầu, `select id,content,is_correct` qua
+-- PostgREST vẫn trả is_correct bình thường. Fix đúng: revoke SELECT toàn bảng rồi
+-- grant lại đúng tập cột an toàn.
+revoke select on question_option from authenticated, anon;
+grant select (id, question_id, content, sort_order) on question_option to authenticated;

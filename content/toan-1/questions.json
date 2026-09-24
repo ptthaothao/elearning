@@ -1,0 +1,116 @@
+{
+  "skills": [
+    { "code": "dem-so", "name": "Đếm số" },
+    { "code": "phep-cong", "name": "Phép cộng" },
+    { "code": "phep-tru", "name": "Phép trừ" }
+  ],
+  "questions": [
+    {
+      "id": "b0000000-0000-4000-8000-000000000001",
+      "source": "toan-1/dem-so/mini-quiz-1",
+      "questionType": "single_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "Có 6 quả táo trên bàn. Đếm được bao nhiêu quả táo?" },
+      "explanation": { "text": "Đếm lần lượt 1, 2, 3, 4, 5, 6 — có tất cả 6 quả táo." },
+      "skills": [{ "code": "dem-so", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "5" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "6" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "7" }, "isCorrect": false, "sortOrder": 3 },
+        { "content": { "text": "8" }, "isCorrect": false, "sortOrder": 4 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000002",
+      "source": "toan-1/dem-so/practice-1",
+      "questionType": "single_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "Số nào đứng liền sau số 8 khi đếm từ 1 đến 10?" },
+      "explanation": { "text": "Thứ tự đếm là 1, 2, 3, ..., 8, 9, 10 — số liền sau 8 là 9." },
+      "skills": [{ "code": "dem-so", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "7" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "9" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "10" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000003",
+      "source": "toan-1/phep-cong/mini-quiz-1",
+      "questionType": "single_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "3 + 4 = ?" },
+      "explanation": { "text": "Gộp 3 đồ vật với 4 đồ vật, đếm lại được 7." },
+      "skills": [{ "code": "phep-cong", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "6" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "7" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "8" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000004",
+      "source": "toan-1/phep-cong/practice-1",
+      "questionType": "single_choice",
+      "difficulty": "medium",
+      "status": "published",
+      "content": { "text": "An có 2 cái kẹo, mẹ cho thêm 5 cái kẹo nữa. An có tất cả bao nhiêu cái kẹo?" },
+      "explanation": { "text": "2 + 5 = 7 cái kẹo." },
+      "skills": [{ "code": "phep-cong", "weight": 1.0 }, { "code": "dem-so", "weight": 0.3 }],
+      "options": [
+        { "content": { "text": "6" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "7" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "9" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000005",
+      "source": "toan-1/phep-tru/mini-quiz-1",
+      "questionType": "single_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "8 - 3 = ?" },
+      "explanation": { "text": "Bớt 3 khỏi 8 đồ vật, còn lại 5." },
+      "skills": [{ "code": "phep-tru", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "4" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "5" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "6" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000006",
+      "source": "toan-1/phep-tru/practice-1",
+      "questionType": "single_choice",
+      "difficulty": "medium",
+      "status": "published",
+      "content": { "text": "Lan có 6 cái bút, cho bạn 2 cái. Lan còn lại bao nhiêu cái bút?" },
+      "explanation": { "text": "6 - 2 = 4 cái bút." },
+      "skills": [{ "code": "phep-tru", "weight": 1.0 }, { "code": "dem-so", "weight": 0.3 }],
+      "options": [
+        { "content": { "text": "3" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "4" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "5" }, "isCorrect": false, "sortOrder": 3 }
+      ]
+    },
+    {
+      "id": "b0000000-0000-4000-8000-000000000007",
+      "source": "toan-1/dem-so/practice-2",
+      "questionType": "multi_choice",
+      "difficulty": "easy",
+      "status": "published",
+      "content": { "text": "Chọn TẤT CẢ các số lớn hơn 5." },
+      "explanation": { "text": "Các số lớn hơn 5 trong dãy đếm 1-10 là 6, 7 và 9." },
+      "skills": [{ "code": "dem-so", "weight": 1.0 }],
+      "options": [
+        { "content": { "text": "3" }, "isCorrect": false, "sortOrder": 1 },
+        { "content": { "text": "6" }, "isCorrect": true, "sortOrder": 2 },
+        { "content": { "text": "7" }, "isCorrect": true, "sortOrder": 3 },
+        { "content": { "text": "9" }, "isCorrect": true, "sortOrder": 4 }
+      ]
+    }
+  ]
+}

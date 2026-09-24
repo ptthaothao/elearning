@@ -14,8 +14,12 @@ blocks:
     sortOrder: 2
     content:
       latex: "\\log_a(xy) = \\log_a x + \\log_a y"
-  - blockType: note
+  - blockType: mini_quiz
     sortOrder: 3
     content:
-      text: "mini_quiz/practice_ref sẽ thêm ở Sprint 3 khi có question bank thật — chưa seed ở đây vì question chưa tồn tại."
+      questionId: "a0000000-0000-4000-8000-000000000001"
+  - blockType: practice_ref
+    sortOrder: 4
+    content:
+      questionId: "a0000000-0000-4000-8000-000000000002"
 ---

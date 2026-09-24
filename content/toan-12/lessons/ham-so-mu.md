@@ -18,8 +18,12 @@ blocks:
     sortOrder: 3
     content:
       text: "Ví dụ: với a = 2, hàm số y = 2^x đồng biến trên R vì a > 1. Với a = 1/2, hàm số y = (1/2)^x nghịch biến trên R vì 0 < a < 1."
-  - blockType: note
+  - blockType: mini_quiz
     sortOrder: 4
     content:
-      text: "mini_quiz/practice_ref sẽ thêm ở Sprint 3 khi có question bank thật — chưa seed ở đây vì question chưa tồn tại."
+      questionId: "a0000000-0000-4000-8000-000000000003"
+  - blockType: practice_ref
+    sortOrder: 5
+    content:
+      questionId: "a0000000-0000-4000-8000-000000000004"
 ---

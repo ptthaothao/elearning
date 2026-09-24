@@ -110,7 +110,24 @@
     "savingProgress": "Saving...",
     "markCompleteFailed": "Couldn't save, please try again.",
     "blocks": {
-      "comingSoon": "Practice will be available here (coming soon)."
+      "practiceRefLink": "Practice more"
+    }
+  },
+  "practice": {
+    "notFound": "Question not found.",
+    "loadError": "Something went wrong while loading this question.",
+    "retry": "Try again",
+    "backToHome": "Back to home",
+    "submit": "Submit answer",
+    "submitting": "Submitting...",
+    "submitFailed": "Couldn't submit, please try again.",
+    "correct": "Correct!",
+    "incorrect": "Not quite.",
+    "masteryLabel": {
+      "weak": "Needs practice",
+      "developing": "Improving",
+      "strong": "Mastered",
+      "insufficient_data": "Not enough data yet"
     }
   }
 }

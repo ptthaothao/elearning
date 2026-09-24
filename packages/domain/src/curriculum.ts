@@ -5,6 +5,7 @@ import type {
   LessonDetailResponse,
   LessonProgressStatus,
 } from "@study-platform/contracts";
+import { getQuestionForPractice } from "./question";
 
 // KHUNG cho Sprint 1 #7 — chỉ đủ để seed script upsert course/module/lesson
 // idempotent theo code/slug. Domain logic đầy đủ (getCourseTree, getLessonById,
@@ -485,6 +486,14 @@ interface RawLessonDetail {
 // ép), field đó lộ ra ngay lập tức. Strip theo allowlist từng block_type ngay ở
 // đây để chặn cả lớp lỗi này trước khi Sprint 3 bắt đầu, không đợi có bảng
 // question rồi mới lo.
+// Sprint 3 #13 — mini_quiz đổi từ inline quiz tự chứa (question/options gõ
+// tay) sang trỏ vào question bank thật qua questionId (khớp ví dụ mục 5.1:
+// content = { questionId, options }), để wire được vào API attempt thật.
+// "options" được getLessonById() TỰ nhúng vào sau khi allowlist (xem
+// enrichMiniQuizOptions bên dưới), không phải field học viên/seed script
+// được phép ghi trực tiếp trong content — nên KHÔNG có "options" trong
+// allowlist này (nếu seed script lỡ ghi options tay, nó bị strip rồi được
+// nhúng lại bằng dữ liệu thật từ question_option).
 const ALLOWED_CONTENT_FIELDS: Record<LessonBlockType, readonly string[]> = {
   theory: ["text"],
   example: ["text"],
@@ -494,7 +503,7 @@ const ALLOWED_CONTENT_FIELDS: Record<LessonBlockType, readonly string[]> = {
   // Tuyệt đối không đưa correctOptionId/explanation/isCorrect/answer... vào
   // đây — đáp án chỉ được lộ ra sau khi learner nộp bài, qua endpoint riêng
   // (Sprint 3 mục 5.1).
-  mini_quiz: ["question", "options"],
+  mini_quiz: ["questionId"],
   practice_ref: ["questionId"],
 };
 
@@ -552,18 +561,44 @@ export async function getLessonById(
     return null; // không tồn tại hoặc bị RLS chặn (draft/archived)
   }
 
+  const sortedBlocks = [...lesson.lesson_block].sort(
+    (a, b) => a.sort_order - b.sort_order,
+  );
+
+  const blocks = await Promise.all(
+    sortedBlocks.map(async (b) => {
+      const sanitized = sanitizeBlockContent(b.block_type, b.content);
+
+      // mục 5.1 — mini_quiz.content trả về cả questionId lẫn options (id +
+      // content, không is_correct) để FE render trực tiếp, không cần round-trip
+      // riêng chỉ để lấy đáp án hiển thị. Mở rộng thêm questionType/difficulty/
+      // text so với ví dụ JSON gốc — ví dụ đó không có field nào chứa đề bài,
+      // rõ ràng là thiếu sót (mini_quiz không hiển thị được nếu không có đề),
+      // không phải chủ ý phải theo đúng chữ.
+      if (b.block_type === "mini_quiz" && typeof sanitized.questionId === "string") {
+        const practiceQuestion = await getQuestionForPractice(client, sanitized.questionId);
+        if (practiceQuestion) {
+          sanitized.questionType = practiceQuestion.questionType;
+          sanitized.difficulty = practiceQuestion.difficulty;
+          sanitized.text = practiceQuestion.content.text;
+          sanitized.options = practiceQuestion.options;
+        }
+      }
+
+      return {
+        id: b.id,
+        blockType: b.block_type,
+        sortOrder: b.sort_order,
+        content: sanitized,
+      };
+    }),
+  );
+
   return {
     id: lesson.id,
     title: lesson.title,
     estimatedMinutes: lesson.estimated_minutes,
-    blocks: [...lesson.lesson_block]
-      .sort((a, b) => a.sort_order - b.sort_order)
-      .map((b) => ({
-        id: b.id,
-        blockType: b.block_type,
-        sortOrder: b.sort_order,
-        content: sanitizeBlockContent(b.block_type, b.content),
-      })),
+    blocks,
   };
 }
 

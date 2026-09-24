@@ -14,8 +14,12 @@ blocks:
     sortOrder: 2
     content:
       text: "Ví dụ: có 5 quả táo trên bàn, đếm lần lượt: 1 quả, 2 quả, 3 quả, 4 quả, 5 quả — vậy có tất cả 5 quả táo."
-  - blockType: note
+  - blockType: mini_quiz
     sortOrder: 3
     content:
-      text: "mini_quiz/practice_ref sẽ thêm ở Sprint 3 khi có question bank thật — chưa seed ở đây vì question chưa tồn tại."
+      questionId: "b0000000-0000-4000-8000-000000000001"
+  - blockType: practice_ref
+    sortOrder: 4
+    content:
+      questionId: "b0000000-0000-4000-8000-000000000002"
 ---

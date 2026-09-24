@@ -18,8 +18,12 @@ blocks:
     sortOrder: 3
     content:
       text: "Ví dụ: An có 4 cái kẹo, mẹ cho thêm 2 cái kẹo nữa. An có tất cả 4 + 2 = 6 cái kẹo."
-  - blockType: note
+  - blockType: mini_quiz
     sortOrder: 4
     content:
-      text: "mini_quiz/practice_ref sẽ thêm ở Sprint 3 khi có question bank thật — chưa seed ở đây vì question chưa tồn tại."
+      questionId: "b0000000-0000-4000-8000-000000000003"
+  - blockType: practice_ref
+    sortOrder: 5
+    content:
+      questionId: "b0000000-0000-4000-8000-000000000004"
 ---

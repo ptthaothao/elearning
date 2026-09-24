@@ -110,7 +110,24 @@
     "savingProgress": "Đang lưu...",
     "markCompleteFailed": "Không lưu được, thử lại nhé.",
     "blocks": {
-      "comingSoon": "Phần luyện tập sẽ có ở đây (sắp ra mắt)."
+      "practiceRefLink": "Luyện tập thêm"
+    }
+  },
+  "practice": {
+    "notFound": "Không tìm thấy câu hỏi.",
+    "loadError": "Đã có lỗi xảy ra khi tải câu hỏi.",
+    "retry": "Thử lại",
+    "backToHome": "Quay lại trang chủ",
+    "submit": "Nộp câu trả lời",
+    "submitting": "Đang nộp...",
+    "submitFailed": "Không nộp được, thử lại nhé.",
+    "correct": "Chính xác!",
+    "incorrect": "Chưa đúng.",
+    "masteryLabel": {
+      "weak": "Cần luyện thêm",
+      "developing": "Đang tiến bộ",
+      "strong": "Đã vững",
+      "insufficient_data": "Chưa đủ dữ liệu"
     }
   }
 }

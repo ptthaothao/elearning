@@ -18,8 +18,12 @@ blocks:
     sortOrder: 3
     content:
       text: "Ví dụ: Lan có 7 cái bút, cho bạn 3 cái. Lan còn lại 7 − 3 = 4 cái bút."
-  - blockType: note
+  - blockType: mini_quiz
     sortOrder: 4
     content:
-      text: "mini_quiz/practice_ref sẽ thêm ở Sprint 3 khi có question bank thật — chưa seed ở đây vì question chưa tồn tại."
+      questionId: "b0000000-0000-4000-8000-000000000005"
+  - blockType: practice_ref
+    sortOrder: 5
+    content:
+      questionId: "b0000000-0000-4000-8000-000000000006"
 ---

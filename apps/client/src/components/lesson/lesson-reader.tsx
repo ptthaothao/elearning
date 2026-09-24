@@ -9,7 +9,8 @@ import { ExampleBlock } from "./blocks/example-block";
 import { NoteBlock } from "./blocks/note-block";
 import { FormulaBlock } from "./blocks/formula-block";
 import { DemoBlock } from "./blocks/demo-block";
-import { ComingSoonBlock } from "./blocks/coming-soon-block";
+import { MiniQuizBlock } from "./blocks/mini-quiz-block";
+import { PracticeRefBlock } from "./blocks/practice-ref-block";
 
 interface LessonReaderProps {
   lesson: LessonDetailResponse;
@@ -101,7 +102,8 @@ function renderBlock(block: LessonDetailResponse["blocks"][number]) {
     case "demo":
       return <DemoBlock content={block.content} />;
     case "mini_quiz":
+      return <MiniQuizBlock content={block.content} />;
     case "practice_ref":
-      return <ComingSoonBlock />;
+      return <PracticeRefBlock content={block.content} />;
   }
 }

@@ -1,0 +1,23 @@
+-- AUDIT FINDING (adversarial re-review of Sprint 3, sau khi S3-002 đã fix
+-- question_option) — CÙNG ROOT CAUSE, KHÁC BẢNG: migration 20260831070000
+-- chỉ revoke/grant lại cột trên `question_option`, KHÔNG áp dụng pattern đó
+-- cho bảng `question`. Bảng `question` vẫn còn grant SELECT toàn bảng cấp
+-- mặc định lúc `create table` (Supabase), nên RLS (chỉ lọc ROW, không lọc
+-- CỘT — đúng bản chất RLS) không ngăn được learner đọc `explanation` (đáp án
+-- + giải thích) qua PostgREST trực tiếp, TRƯỚC khi làm bài.
+--
+-- XÁC NHẬN SỐNG (Supabase local, learner JWT thật, question published thật từ
+-- seed toan-12): `GET /rest/v1/question?select=id,content,explanation` trả về
+-- explanation nguyên văn chứa đáp án đúng. packages/domain/src/question.ts
+-- (getQuestionForPractice) không bao giờ select explanation trong đường lấy
+-- câu hỏi để làm — nhưng discipline ở application code không chặn được request
+-- PostgREST trực tiếp, y hệt cơ chế bug S3-002.
+--
+-- Fix: same pattern — revoke SELECT toàn bảng rồi grant lại đúng tập cột an
+-- toàn cho learner (id, course_id, question_type, difficulty, content, status
+-- — không có explanation, source, is_ai_generated, review_status vì không cần
+-- cho learner và source/review_status là nội bộ content-authoring).
+-- apply_question_attempt() (SECURITY DEFINER) không bị ảnh hưởng, đọc
+-- explanation bằng quyền owner hàm.
+revoke select on question from authenticated, anon;
+grant select (id, course_id, question_type, difficulty, content, status) on question to authenticated;
